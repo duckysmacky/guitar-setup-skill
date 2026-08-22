@@ -1,0 +1,19 @@
+{
+  "name": "guitar-setup",
+  "displayName": "Guitar Setup",
+  "version": "1.0.0",
+  "description": "Configure guitar and amplifier settings to play a certain song",
+  "author": {
+    "name": "duckysmacky",
+    "url": "https://github.com/duckysmacky"
+  },
+  "homepage": "https://github.com/duckysmacky/guitar-setup-skill",
+  "repository": "https://github.com/duckysmacky/guitar-setup-skill",
+  "keywords": [
+    "guitar",
+    "amplifier",
+    "tone",
+    "song",
+    "music"
+  ]
+}
