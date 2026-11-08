@@ -12,7 +12,7 @@ Add my custom skills marketplace:
 
 ```
 Customize -> Plugins -> Add -> Add marketplace -> Add from a repository -> Paste 
-"github.com/duckysmacky/skills"
+"github.com/duckysmacky/duckysmacky-plugin-marketplace"
 ```
 
 Then install the skill from newly added markplace:
@@ -26,7 +26,7 @@ Customize -> Plugins -> Browse -> Personal -> Find this skill and press "+"
 Add my custom skills marketplace:
 
 ```bash
-claude plugin marketplace add duckysmacky/skills
+claude plugin marketplace add duckysmacky/duckysmacky-plugin-marketplace
 ```
 
 Install the skill as a Claude Code plugin:
