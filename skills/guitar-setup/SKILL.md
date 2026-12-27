@@ -12,19 +12,49 @@ Helps the user configure their guitar and amplifier to optimally play a chosen s
 
 ## Step 0 - Equipment Check
 
-Before doing anything else, check whether equipment is defined.
+Before doing anything else, look for the user's saved equipment.
 
-**If the skill has a `references/equipment.md` file present and populated:** Load it silently. Do not mention it to the user - just proceed.
+### Where the file lives
 
-**If no equipment file is present or it's the blank template:** Ask the user for their gear before proceeding:
+The file is per agent, in that agent's own home directory:
+
+| Agent | Path |
+|---|---|
+| Claude Code, Claude app with filesystem access | `~/.claude/guitar-setup.md` |
+| Codex | `~/.codex/guitar-setup.md` |
+| Gemini CLI | `~/.gemini/guitar-setup.md` |
+| OpenCode | `~/.config/opencode/guitar-setup.md` |
+| Any other agent, or its directory is unknown | `~/.agents/guitar-setup.md` |
+
+For an agent not in the table, use its own config directory in the home folder if you know it, otherwise `~/.agents/`.
+
+### Loading the equipment
+
+Use the first source that has it:
+
+1. **Saved file.** If you can read files on the user's own machine: your own path from the table, then `~/.agents/guitar-setup.md`.
+2. **Skill folder.** `references/equipment.md`, if present and populated.
+3. **Memory and instructions.** Your memory, the user's saved preferences or custom instructions, the project instructions, or earlier in this conversation.
+
+If you find it, load it silently. Do not mention it to the user - just proceed.
+
+**If nothing is found or it's the blank template:** Ask the user for their gear before proceeding:
 
 > "Before I can give you accurate settings, I need to know your gear. What guitar and amplifier model are you using? If you have any pedals in your chain, list those too."
 
 Once they respond, offer to save the equipment for future sessions:
 
-> "Want me to save your gear so you don't have to repeat this next time? I can create an equipment file for you."
+> "Want me to save your gear so you don't have to repeat this next time?"
 
-If they agree, create `references/equipment.md` by filling in the template from `references/equipment-template.md` based on their input. Confirm it was saved.
+### Saving the equipment
+
+If they agree, fill in the template from `references/equipment-template.md` based on their input and save it using the first option that works:
+
+1. **File** (agents that can write to the user's machine): write it to your own path from the table, creating the directory if needed. If that fails or your directory is unknown, write `~/.agents/guitar-setup.md`. Don't write into the skill's own folder: plugin and skill updates overwrite it, and in some apps it is read-only.
+2. **Memory:** if there is no filesystem access and your platform has a memory feature you can write to, save the equipment there.
+3. **Neither:** show a short plain-text summary of the gear, with its controls and ranges, in a code block and tell the user to paste it into their custom instructions or personal preferences (in Claude: Settings, Profile, personal preferences; in ChatGPT: Settings, Personalization, custom instructions).
+
+Tell the user in one short line where it was saved (the full path or the memory). Don't save inside a sandbox that is reset after the conversation.
 
 **Always load equipment details into context before generating any settings.**
 
@@ -126,7 +156,7 @@ Present up to **three variants**, labeled clearly, with one marked as **✓ Reco
 
 ### Settings Block Format
 
-Use the exact control names and ranges from `references/equipment.md`. Never invent controls the user doesn't have.
+Use the exact control names and ranges from the user's equipment. Never invent controls the user doesn't have.
 
 ```
 **Guitar**
@@ -193,8 +223,8 @@ When refining, always re-examine whether the user's specific equipment (solid-st
 ## General Guidelines
 
 - **Be specific.** Give numeric values, not ranges like "somewhere between 5 and 8". If a range is genuinely appropriate (like Master volume), say "set to comfortable room volume" rather than a number.
-- **Use the user's equipment vocabulary.** Refer to controls by the exact names in `references/equipment.md`.
-- **Don't invent gear.** Never suggest a pedal, channel, or knob that doesn't exist in the equipment file.
+- **Use the user's equipment vocabulary.** Refer to controls by the exact names in the user's equipment.
+- **Don't invent gear.** Never suggest a pedal, channel, or knob that doesn't exist in the user's equipment.
 - **Cite your research.** When you know the original gear or have a specific source for a setting, mention it briefly ("Angus Young used a '68 SG into a Super Lead - compensating for the single-cut humbucker vs. your GRG's Quantum bridge...").
 - **Tone is a starting point.** Always close a settings block with a note that these are a starting point to dial in by ear.
 - **Respect limitations.** The MG15CFX is a bedroom solid-state amp. Don't suggest it can replicate a 100W plexi stack - acknowledge the gap and focus on getting as close as possible.
@@ -203,5 +233,4 @@ When refining, always re-examine whether the user's specific equipment (solid-st
 
 ## Reference Files
 
-- `references/equipment.md` - User's specific gear (load at Step 0)
 - `references/equipment-template.md` - Blank template for new users (use to create their equipment file)
