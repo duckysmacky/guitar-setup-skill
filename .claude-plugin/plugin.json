@@ -1,7 +1,7 @@
 {
   "name": "guitar-setup",
   "displayName": "Guitar Setup",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Configure guitar and amplifier settings to play a certain song",
   "author": {
     "name": "duckysmacky",
@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/duckysmacky/guitar-setup-skill",
   "repository": "https://github.com/duckysmacky/guitar-setup-skill",
+  "license": "MIT",
   "keywords": [
     "guitar",
     "amplifier",

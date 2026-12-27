@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guitar Setup"
+  short_description: "Configure guitar and amp tone for a song"
+  default_prompt: "Use $guitar-setup to configure my guitar and amp for a song."
